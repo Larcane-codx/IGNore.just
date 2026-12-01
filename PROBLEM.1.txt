@@ -1,0 +1,395 @@
+//PROBLEM.1
+import java.util.Scanner;
+public class Main {
+    public static void main (String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Input 1st int: ");
+        double num1 = sc.nextDouble();
+        System.out.println("Input 2nd int: ");
+        double num2 = sc.nextDouble();
+        System.out.println("Input operation: ");
+        char operation = sc.next().charAt(0);
+
+        double cal = calculate(num1, num2, operation);
+
+        System.out.println("The result is: " + cal);
+
+        sc.close();
+    }
+
+    static double calculate(double x, double y, char op) {
+        switch(op) {
+            case '+':
+                return x + y;
+            case  '-':
+                return x - y;
+            case '*':
+                return x * y;
+            case '/':
+                return x / y;
+            default:
+                System.out.println(op + " is not a valid operation");
+                return 0;
+        }
+    }
+} //Used method value
+
+
+
+//PROBLEM.2
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("Input Age: ");
+        int age = sc.nextInt();
+
+        classifyAge(age);
+
+        System.out.println();
+
+        sc.close();
+    }
+
+    static void classifyAge(int age) {
+        if (age > 0 && age <= 12) {
+            System.out.println("Child!");
+        } else if (age >= 13 && age <= 19) {
+            System.out.println("Teen!");
+        } else if (age >= 20 && age <= 59) {
+            System.out.println("Adult!");
+        } else if (age >= 60) {
+            System.out.println("Senior!");
+        } else {
+            System.out.println("Invalid age!");
+        }
+    }
+} //Used a void method
+
+
+
+
+PROBLEM.3
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter Age: ");
+        int age = sc.nextInt();
+        System.out.print("Enter current date: ");
+        String day = sc.next();
+
+        getTicketPrice(day, age);
+
+        sc.close();
+    }
+
+    static void getTicketPrice(String day, int age) {
+        int ticketPrice = 0;
+        if (day.equals("Wednesday") || day.equals("wednesday")) {
+            ticketPrice = 100;
+            System.out.println("Wednesday Ticket Price " + ticketPrice);
+        } else if (!day.equals("Wednesday")) {
+            if (age > 0) {
+                if (age < 12) {
+                    ticketPrice = 80;
+                    System.out.println("Ticket Price " + ticketPrice);
+                } else if (age >= 12 && age <= 59) {
+                    ticketPrice = 150;
+                    System.out.println("Ticket Price " + ticketPrice);
+                } else if (age >= 60) {
+                    ticketPrice = 120;
+                    System.out.println("Ticket Price " + ticketPrice);
+                } else {
+                    System.out.println("Invalid Ticket Price!");
+                }
+            } else {
+                System.out.println("Invalid Age!");
+            }
+        }
+    }
+} //Used method void
+
+
+
+//PROBLEM.4
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Enter Month: ");
+        int month = sc.nextInt();
+        System.out.print("Enter Year: ");
+        int year = sc.nextInt();
+
+        boolean izz = isLeapYear(year);
+        int dinM = daysInMonth(month, izz);
+
+        System.out.println(dinM);
+
+        sc.close();
+    }
+
+    static boolean isLeapYear(int yr) {
+        if (yr % 4 == 0 && yr % 100 != 0 || yr % 400 == 0) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    static int daysInMonth(int month, boolean year) {
+        switch (month) {
+            case 1, 3, 5, 7, 8, 10, 12:
+            return 31;
+            case 4, 6, 9, 11:
+            return 30;
+            case 2:
+                if (year) {
+                    return 29;
+                } else {
+                    return 28;
+                }
+
+        }
+        return month;
+    }
+}
+
+
+
+
+//PROBLEM.5
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.println("1. Circle\n2. Rectangle\n3. Triangle");
+        System.out.print("Choose shape: ");
+        int choice = sc.nextInt();
+
+        switch (choice) {
+            case 1:
+                System.out.print("Input radius: ");
+                double rad = sc.nextDouble();
+                areaCircle(rad);
+                System.out.println("Area of Circle: " + areaCircle(rad));
+                break;
+            case 2:
+                System.out.print("Input length: ");
+                double rec = sc.nextDouble();
+                System.out.print("Input width: ");
+                double wd = sc.nextDouble();
+                areaRectangle(rec, wd);
+                System.out.println("Area of Rectangle: " + areaRectangle(rec, wd));
+                break;
+            case 3:
+                System.out.print("Input base: ");
+                double base = sc.nextDouble();
+                System.out.print("Input height: ");
+                double height = sc.nextDouble();
+                areaTriangle(base, height);
+                System.out.println("Area of Triangle: " + areaTriangle(base, height));
+                break;
+            default:
+                System.out.println("Invalid choice");
+                break;
+        }
+        sc.close();
+    }
+
+    static double areaCircle(double r) {
+        return 3.14159265 * r * r;
+    }
+
+    static double areaRectangle(double rec, double wd) {
+        return rec * wd;
+    }
+
+    static double areaTriangle(double b, double h) {
+        return 0.5 * b * h;
+    }
+}
+
+
+
+//PROBLEM.6
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Role: ");
+        String role = sc.nextLine();
+        System.out.print("Password: ");
+        String pswd = sc.nextLine();
+
+        String verdict = authenticate(role, pswd);
+
+        System.out.println(" ");
+        System.out.println(verdict);
+
+        sc.close();
+    }
+
+    static String authenticate(String username, String password) {
+        if (username.equals("admin") && password.equals("1234")) {
+            return "Admin Access";
+        } else if (username.equals("user") && password.equals("guest")) {
+            return "User Access";
+        } else {
+            return "Invalid username or password";
+        }
+    }
+}
+
+
+
+//PROBLEM.7
+import java.sql.SQLOutput;
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Name: ");
+        String name = sc.nextLine();
+        System.out.print("Scores: ");
+        double score = sc.nextDouble();
+
+        char evaluation = getLetterGrade(score);
+        String card = printReport(name, score, evaluation);
+        System.out.println(card);
+
+        sc.close();
+    }
+
+    static char getLetterGrade(double score) {
+        if (score >= 96 && score <= 100) {
+            return 'A';
+        } else if (score >= 90 && score <= 95) {
+            return 'B';
+        } else if (score >= 80 && score <= 89) {
+            return 'C';
+        }  else if (score >= 75 && score <= 79) {
+            return 'D';
+        }  else if (score < 75) {
+            return 'F';
+        } else {
+            System.out.println("Invalid score");
+            return ' ';
+        }
+    }
+
+    static String printReport(String name, double score, char evaluation) {
+        System.out.println("\n=Name=\n" + name + "\n=Score=\n" + score + "\n=Evaluation=\n" + evaluation);
+        return " ";
+    }
+}
+
+
+
+//PROBLEM.8
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        double balance = 5000;
+        int input;
+        char choose = ' ';
+        double balancez = 0;
+        do {
+            System.out.println("1. Check Balance\n2. Withdraw");
+            System.out.print("Enter your choice: ");
+            input = sc.nextInt();
+
+            switch (input) {
+                case 1:
+                    System.out.println("Balance: " + balance);
+                    break;
+                case 2:
+                    System.out.print("Amount to withdraw: ");
+                    int amount = sc.nextInt();
+                    balancez = processWithdrawal(balance, amount);
+                    System.out.println("Amount left: " + balancez);
+                    break;
+            }
+            
+            System.out.print("Do you want to continue[Y/N]? ");
+            choose = sc.next().charAt(0);
+
+        } while (choose == 'Y' || choose == 'y');
+
+        sc.close();
+    }
+
+    static double processWithdrawal(double balance, int amount) {
+        if (amount % 100 == 0) {
+            return balance;
+        } else if (amount <= 0) {
+            return balance;
+        } else if  (amount > balance) {
+            return balance;
+        } else {
+            return balance - amount;
+        }
+    }
+
+}
+
+
+
+//PROBLEM.9
+import java.util.Scanner;
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner (System.in);
+
+        System.out.print("Region: ");
+        String region = sc.nextLine();
+        System.out.print("Weight of the item: ");
+        double weight = sc.nextDouble();
+
+        double deter = calculateShipping(region, weight);
+        System.out.println("Shipping cost: " + deter);
+        sc.close();
+    }
+
+    public static double calculateShipping(String region, double weight) {
+        int payment = 0;
+
+        switch (region) {
+            case "Luzon":
+                payment = 50;
+                break;
+            case "Visayas":
+                payment = 80;
+                break;
+            case "Mindanao":
+                payment = 100;
+                break;
+        }
+
+        if (weight > 10 && weight < 20) {
+            return payment + 50;
+        } else if (weight > 20) {
+            return payment + 120;
+        } else if (weight > 0 && weight < 10) {
+            return payment;
+        } return payment;
+    }
+}
+
+
+
+//PROBLEM.10
+
